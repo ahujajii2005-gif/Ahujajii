@@ -1,0 +1,172 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Figurine Prompt Builder - DeepSiteAI / Gemini</title>
+  <style>
+    :root{--bg:#0f1720;--card:#0b1220;--muted:#9aa4b2;--accent:#60a5fa}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071020 0%,#0b1520 100%);color:#e6eef6;margin:0;padding:24px}
+    .container{max-width:980px;margin:0 auto}
+    h1{font-size:20px;margin:0 0 12px}
+    .card{background:#071226;border:1px solid rgba(255,255,255,0.04);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=text],select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:#071826;color:#dbeafe;font-size:14px}
+    textarea{min-height:90px;resize:vertical}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .full{grid-column:1/-1}
+    .row{display:flex;gap:8px}
+    button{background:var(--accent);border:none;padding:10px 14px;color:#05243b;border-radius:8px;font-weight:600;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    pre{background:#031223;padding:12px;border-radius:8px;color:#cfe8ff;overflow:auto}
+    .small{font-size:13px;color:var(--muted)}
+    .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}.actions{flex-direction:column-reverse}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI Figurine Prompt Builder — DeepSiteAI / Gemini</h1>
+    <p class="muted">Form bharein, phir "Generate Prompt" pe click karke Gemini/DeepSiteAI mein paste karein. (Hinglish friendly labels)</p><div class="card" style="margin-top:12px">
+  <form id="promptForm">
+    <div class="grid">
+      <div>
+        <label>Figurine Scale</label>
+        <input type="text" id="scale" value="1/7" />
+      </div>
+
+      <div>
+        <label>Material</label>
+        <input type="text" id="material" value="PVC" />
+      </div>
+
+      <div>
+        <label>Style (Realistic / Stylized)</label>
+        <input type="text" id="style" value="Realistic" />
+      </div>
+
+      <div>
+        <label>Base (describe)</label>
+        <input type="text" id="base" value="Round transparent acrylic base without text" />
+      </div>
+
+      <div>
+        <label>Placement</label>
+        <input type="text" id="placement" value="On a computer desk" />
+      </div>
+
+      <div>
+        <label>Character (short)</label>
+        <input type="text" id="character" value="Custom anime-style character" />
+      </div>
+
+      <div>
+        <label>Location / Environment</label>
+        <input type="text" id="env" value="Indoors, computer workstation" />
+      </div>
+
+      <div>
+        <label>Computer Screen Content</label>
+        <input type="text" id="screen" value="Showing brush modeling process of the figurine" />
+      </div>
+
+      <div class="full">
+        <label>Packaging Details (short)</label>
+        <input type="text" id="packaging" value="BANDAI-style packaging with original artwork and flat 2D illustrations; placed next to the computer screen; mock box behind figurine" />
+      </div>
+
+      <div>
+        <label>Lighting</label>
+        <input type="text" id="lighting" value="Soft indoor lighting" />
+      </div>
+
+      <div>
+        <label>Camera Angle</label>
+        <input type="text" id="angle" value="Front perspective, desk-level" />
+      </div>
+
+      <div>
+        <label>Resolution / Quality</label>
+        <select id="quality">
+          <option value="High (4K recommended)">High (4K recommended)</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Additional Notes</label>
+        <input type="text" id="notes" value="No logos or text on base; photorealistic render; subtle depth of field" />
+      </div>
+
+      <div class="full">
+        <label>Tone / Negative Constraints (optional)</label>
+        <textarea id="negatives">Avoid watermark, visible brand logos (except generic toy-style mock box), NSFW, text on base, unrealistic proportions, obvious AI artifacts.</textarea>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button type="button" id="generate">Generate Prompt</button>
+      <button type="button" id="copyBtn">Copy Prompt</button>
+      <button type="button" id="downloadBtn">Download .txt</button>
+    </div>
+
+    <div style="margin-top:12px">
+      <label>Generated Prompt (paste into Gemini / DeepSiteAI)</label>
+      <pre id="output">(Click "Generate Prompt" to preview.)</pre>
+      <p class="small">Tip: Gemini responds well to concise high-level instructions + a short list of visual constraints. Use the copy button to copy the full prompt.</p>
+    </div>
+
+  </form>
+</div>
+
+<div style="height:12px"></div>
+
+<div class="card">
+  <h2 style="margin-top:0">Prompt Example & Usage</h2>
+  <p class="muted">Yeh prompt Gemini / DeepSiteAI ke liye optimized hai. Aap fields change karke customized prompt bana sakte ho.</p>
+  <pre id="example">Generate a photorealistic image of a 1/7 scale PVC figurine of a custom anime-style character. The figurine should be on a round, transparent acrylic base without text and placed on a computer desk. In the background, a computer screen should display the brush modeling process of the figurine. Next to the screen, place a BANDAI-style toy packaging box with original artwork and flat 2D illustrations of the character. Behind the figurine, include a mock packaging box with the character printed on it. Indoor setting with soft lighting. Front perspective shot, desk-level. High quality, photorealistic. Avoid watermark, visible brand logos (except generic toy-style mock box), NSFW, text on base, unrealistic proportions.</pre>
+</div>
+
+  </div>  <script>
+    function buildPrompt(){
+      const get = id => document.getElementById(id).value.trim();
+      const parts = [];
+      parts.push(`Generate a photorealistic image of a ${get('scale')} ${get('material')} figurine of ${get('character')}.`);
+      parts.push(`The figurine should be ${get('placement')} on a ${get('base')}.`);
+      parts.push(`Background: ${get('env')}, with the computer screen showing ${get('screen')}.`);
+      parts.push(`Packaging: ${get('packaging')}.`);
+      parts.push(`Lighting: ${get('lighting')}. Camera: ${get('angle')}. Quality: ${get('quality')}.`);
+      const notes = get('notes'); if(notes) parts.push(`Notes: ${notes}.`);
+      const neg = get('negatives'); if(neg) parts.push(`Constraints: ${neg}.`);
+      return parts.join(' ');
+    }
+
+    document.getElementById('generate').addEventListener('click',()=>{
+      const p = buildPrompt();
+      document.getElementById('output').textContent = p;
+    });
+
+    document.getElementById('copyBtn').addEventListener('click',async()=>{
+      const text = document.getElementById('output').textContent;
+      if(!text || text.startsWith('(Click')) return alert('Please generate prompt first');
+      try{ await navigator.clipboard.writeText(text); alert('Prompt copied to clipboard'); }
+      catch(e){ prompt('Copy this prompt (Ctrl+C):', text); }
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      const text = document.getElementById('output').textContent;
+      if(!text || text.startsWith('(Click')) return alert('Please generate prompt first');
+      const blob = new Blob([text],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='figurine_prompt.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // generate default on load
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.getElementById('generate').click();
+    });
+  </script></body>
+</html>
